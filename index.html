@@ -767,6 +767,16 @@
       <div class="product-grid" id="product-grid"></div>
     </div>
   </div>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;position:relative;z-index:1;margin-top:2rem;">
+    <p style="font-size:0.72rem;color:var(--slate-light);">
+      © 2025 TechVault Electronics · All prices in KES
+      <span style="margin:0 0.5rem;opacity:0.3">|</span>
+      <a href="#" onclick="showAdmin();return false;" style="color:var(--slate-light);text-decoration:none;opacity:0.35;font-size:0.7rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='0.35'">admin</a>
+    </p>
+  </footer>
+
 </div>
 
 <!-- ===== ADMIN PANEL ===== -->
@@ -910,14 +920,6 @@
       <button class="btn-cancel" onclick="closeModal()">Cancel</button>
     </div>
   </div>
-  <!-- FOOTER -->
-  <footer style="border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;position:relative;z-index:1;">
-    <p style="font-size:0.72rem;color:var(--slate-light);">
-      © 2025 TechVault Electronics · All prices in KES
-      <span style="margin:0 0.5rem;opacity:0.3">|</span>
-      <a href="#" onclick="showAdmin();return false;" style="color:var(--slate-light);text-decoration:none;opacity:0.45;font-size:0.7rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='0.45'">admin</a>
-    </p>
-  </footer>
 </div>
 
 <!-- JSON-LD Container -->
@@ -1420,5 +1422,4 @@ document.getElementById("product-modal").addEventListener("click", function(e) {
 init();
 </script>
 </body>
-
 </html>
