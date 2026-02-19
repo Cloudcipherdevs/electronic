@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">TechVault Electronics – Smartphones, Laptops & Gadgets</title>
+  <meta name="description" id="page-meta" content="Buy smartphones, laptops & gadgets at TechVault Electronics. Best prices, genuine warranty. Order via WhatsApp instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #0ea5e9;
+      --blue-dark: #0284c7;
+      --blue-glow: rgba(14,165,233,0.25);
+      --slate: #1e293b;
+      --slate-mid: #334155;
+      --slate-light: #475569;
+      --white: #f8fafc;
+      --grey-bg: #0f172a;
+      --card-bg: #1a2744;
+      --border: rgba(14,165,233,0.18);
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--grey-bg);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* GRID BG */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .relative { position: relative; z-index: 1; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--blue), #38bdf8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 16px var(--blue-glow);
+    }
+
+    h1.store-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    h1.store-name span { color: var(--blue); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-admin {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--blue);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-admin:hover { background: var(--blue-glow); border-color: var(--blue); }
+
+    /* HERO STRIP */
+    .hero-strip {
+      background: linear-gradient(135deg, #0c1a3a 0%, #0f172a 50%, #0c1a3a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-strip::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(14,165,233,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-strip h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-strip p {
+      color: var(--slate-light);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* CATEGORY TABS */
+    .category-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 1rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      flex-shrink: 0;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 1.1rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--slate-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    /* PRODUCT GRID */
+    .products-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-light);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .count-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--blue);
+      background: var(--blue-glow);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.2rem 0.6rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      animation: fadeInUp 0.4s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 40px rgba(14,165,233,0.15), 0 0 0 1px rgba(14,165,233,0.3);
+      border-color: rgba(14,165,233,0.4);
+    }
+
+    /* IMAGE */
+    .card-img-wrap {
+      position: relative;
+      height: 200px;
+      background: linear-gradient(135deg, #0f1f3d, #1a2744);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* CONDITION TAG */
+    .condition-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .condition-new { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+    .condition-refurbished { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+    .condition-open-box { background: rgba(14,165,233,0.2); color: #38bdf8; border: 1px solid rgba(14,165,233,0.3); }
+    .condition-sold-out { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .condition-coming-soon { background: rgba(168,85,247,0.2); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+
+    /* SAVE BADGE */
+    .save-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 8px rgba(239,68,68,0.4);
+    }
+
+    /* CARD BODY */
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card-body h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    /* SPECS */
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .spec-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(14,165,233,0.1);
+      border: 1px solid rgba(14,165,233,0.2);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    /* PRICE */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .price-current {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .price-original {
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      text-decoration: line-through;
+    }
+
+    /* WHATSAPP BTN */
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.25);
+      letter-spacing: 0.01em;
+      margin-top: auto;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    }
+
+    .btn-whatsapp.disabled {
+      background: var(--slate-mid);
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .btn-whatsapp.disabled:hover { transform: none; }
+
+    /* WA ICON */
+    .wa-icon { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+
+    /* ===== ADMIN MODAL ===== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #0f1f3d;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .modal-title span { color: var(--blue); }
+
+    /* FORM */
+    .form-group { margin-bottom: 1rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--slate);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+
+    .form-select option { background: var(--slate); }
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-save {
+      flex: 1;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px var(--blue-glow);
+    }
+
+    .btn-save:hover { box-shadow: 0 6px 24px rgba(14,165,233,0.4); transform: translateY(-1px); }
+
+    .btn-cancel {
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--slate-light);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel:hover { border-color: var(--slate-light); color: var(--white); }
+
+    /* LOGIN FORM */
+    .login-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* PRODUCT LIST TABLE */
+    .product-table-wrap { overflow-x: auto; }
+
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 1rem;
+    }
+
+    .product-table th {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      color: var(--slate-light);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .product-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid rgba(14,165,233,0.07);
+      color: var(--white);
+      vertical-align: middle;
+    }
+
+    .product-table tr:hover td { background: rgba(14,165,233,0.04); }
+
+    .edit-btn, .del-btn {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .edit-btn { background: var(--blue-glow); color: var(--blue); margin-right: 0.35rem; }
+    .edit-btn:hover { background: var(--blue); color: white; }
+    .del-btn { background: rgba(239,68,68,0.1); color: #f87171; }
+    .del-btn:hover { background: #ef4444; color: white; }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--green);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: 99px;
+      z-index: 300;
+      transition: transform 0.35s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.4);
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--slate-light);
+    }
+
+    .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* ADMIN PANEL */
+    #admin-panel {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-add {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px var(--blue-glow);
+    }
+
+    .btn-add:hover { box-shadow: 0 6px 24px rgba(14,165,233,0.4); transform: translateY(-1px); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      h1.store-name { font-size: 1rem; }
+    }
+
+    @media (max-width: 400px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SCHEMA HIDE */
+    script[type="application/ld+json"] { display: none; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--slate-mid); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+    /* TOGGLE SWITCH */
+    .toggle-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0;
+      background: var(--slate-mid);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 3px; top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .toggle input:checked + .toggle-slider { background: var(--green); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+    .toggle-label { font-size: 0.78rem; color: var(--slate-light); font-weight: 600; }
+
+    /* img placeholder */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--slate-mid);
+      background: linear-gradient(135deg, #0f1f3d, #1a2744);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.25rem; right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--slate-light);
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+      transition: color 0.2s;
+    }
+    .close-btn:hover { color: var(--white); }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">✓ Saved successfully</div>
+
+<!-- ===== STOREFRONT ===== -->
+<div id="store-view">
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="showStore(); return false;">
+        <div class="logo-icon">⚡</div>
+        <h1 class="store-name">Tech<span>Vault</span></h1>
+      </a>
+      <div class="header-right"></div>
+    </div>
+  </header>
+
+  <div class="relative">
+    <div class="hero-strip">
+      <h2>🔥 Latest Gadgets, Best Prices</h2>
+      <p>Genuine warranty · Fast delivery · Order instantly on WhatsApp</p>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="category-bar" id="category-bar"></div>
+
+    <!-- PRODUCTS -->
+    <div class="products-section">
+      <div class="section-header">
+        <h3 id="section-label">All Products</h3>
+        <span class="count-badge" id="count-badge">0 items</span>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="admin-panel">
+  <div class="relative">
+    <div class="admin-header">
+      <div>
+        <h2>📦 Inventory Manager</h2>
+        <p style="font-size:0.8rem;color:var(--slate-light);margin-top:0.25rem" id="admin-status-text">Logged in as Admin</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <button class="btn-add" onclick="openAddModal()">+ Add Product</button>
+        <button class="btn-cancel" onclick="showStore()" style="display:flex;align-items:center;gap:0.4rem;">← Back to Store</button>
+      </div>
+    </div>
+
+    <!-- LOGIN FORM (shown when not logged in) -->
+    <div id="login-section">
+      <div class="login-form">
+        <p style="font-size:1rem;font-weight:700;margin-bottom:1.25rem;">🔐 Admin Login</p>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="admin-password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()" />
+        </div>
+        <button class="btn-save" onclick="doLogin()">Login</button>
+        <p style="font-size:0.72rem;color:var(--slate-light);margin-top:0.75rem;text-align:center">Default password: <code style="color:var(--blue)">techvault123</code></p>
+      </div>
+    </div>
+
+    <!-- INVENTORY TABLE (shown when logged in) -->
+    <div id="inventory-section" style="display:none">
+      <div class="product-table-wrap">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Condition</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal-backdrop" id="product-modal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <p class="modal-title">🛒 <span id="modal-title-text">Add Product</span></p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Brand</label>
+        <input type="text" class="form-input" id="f-brand" placeholder="e.g. Samsung" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Model</label>
+        <input type="text" class="form-input" id="f-model" placeholder="e.g. Galaxy S24 Ultra" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Storage/Variant</label>
+        <input type="text" class="form-input" id="f-variant" placeholder="e.g. 256GB" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="f-category">
+          <option value="Smartphones">📱 Smartphones</option>
+          <option value="Laptops">💻 Laptops</option>
+          <option value="Tablets">📋 Tablets</option>
+          <option value="Earbuds">🎧 Earbuds</option>
+          <option value="Smartwatches">⌚ Smartwatches</option>
+          <option value="Accessories">🔌 Accessories</option>
+          <option value="Gaming">🎮 Gaming</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Key Specs (comma-separated)</label>
+      <input type="text" class="form-input" id="f-specs" placeholder="e.g. 5000mAh, 8GB RAM, 6.8'' AMOLED" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Current Price (KSh)</label>
+        <input type="number" class="form-input" id="f-price" placeholder="e.g. 125000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Original Price (optional)</label>
+        <input type="number" class="form-input" id="f-original-price" placeholder="e.g. 145000" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Condition</label>
+        <select class="form-select" id="f-condition">
+          <option value="New">✅ New</option>
+          <option value="Refurbished">🔄 Refurbished</option>
+          <option value="Open Box">📦 Open Box</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Warranty</label>
+        <input type="text" class="form-input" id="f-warranty" placeholder="e.g. 1 Year Manufacturer" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Image URL</label>
+      <input type="url" class="form-input" id="f-image" placeholder="https://..." />
+      <p style="font-size:0.7rem;color:var(--slate-light);margin-top:0.35rem">Paste a direct image URL. Use Imgur, Cloudinary, or similar.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Availability</label>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.35rem">
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.82rem">
+          <input type="radio" name="availability" value="In Stock" id="av-instock" checked /> In Stock
+        </label>
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.82rem">
+          <input type="radio" name="availability" value="Sold Out" id="av-soldout" /> Sold Out
+        </label>
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.82rem">
+          <input type="radio" name="availability" value="Coming Soon" id="av-coming" /> Coming Soon
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-save" onclick="saveProduct()">💾 Save Product</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;position:relative;z-index:1;">
+    <p style="font-size:0.72rem;color:var(--slate-light);">
+      © 2025 TechVault Electronics · All prices in KES
+      <span style="margin:0 0.5rem;opacity:0.3">|</span>
+      <a href="#" onclick="showAdmin();return false;" style="color:var(--slate-light);text-decoration:none;opacity:0.45;font-size:0.7rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='0.45'">admin</a>
+    </p>
+  </footer>
+</div>
+
+<!-- JSON-LD Container -->
+<div id="schema-container" aria-hidden="true"></div>
+
+<script>
+// ===== CONFIG =====
+const STORE_NAME = "TechVault Electronics";
+const WHATSAPP_NUMBER = "254712345678"; // Change to your number (include country code, no +)
+const ADMIN_PASSWORD = "techvault123";
+
+// ===== STATE =====
+let products = [];
+let currentCategory = "All";
+let editingId = null;
+let isLoggedIn = false;
+
+// ===== DEMO DATA =====
+const demoProducts = [
+  {
+    id: "p1",
+    brand: "Samsung",
+    model: "Galaxy S24 Ultra",
+    variant: "256GB",
+    category: "Smartphones",
+    specs: ["5000mAh", "12GB RAM", "200MP Camera", "6.8\" AMOLED"],
+    price: 125000,
+    originalPrice: 145000,
+    condition: "New",
+    warranty: "1 Year Samsung Warranty",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80"
+  },
+  {
+    id: "p2",
+    brand: "Apple",
+    model: "MacBook Air M3",
+    variant: "8GB/256GB",
+    category: "Laptops",
+    specs: ["18hr Battery", "8GB RAM", "M3 Chip", "13.6\" Retina"],
+    price: 159000,
+    originalPrice: null,
+    condition: "New",
+    warranty: "1 Year Apple Care",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&q=80"
+  },
+  {
+    id: "p3",
+    brand: "Sony",
+    model: "WH-1000XM5",
+    variant: "Midnight Black",
+    category: "Earbuds",
+    specs: ["30hr Playtime", "ANC", "LDAC", "USB-C"],
+    price: 28500,
+    originalPrice: 35000,
+    condition: "Open Box",
+    warranty: "6 Months",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
+  },
+  {
+    id: "p4",
+    brand: "Apple",
+    model: "iPhone 15 Pro",
+    variant: "128GB",
+    category: "Smartphones",
+    specs: ["3274mAh", "8GB RAM", "A17 Pro", "ProMotion 120Hz"],
+    price: 135000,
+    originalPrice: 150000,
+    condition: "Refurbished",
+    warranty: "90 Days Store Warranty",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1695048133142-1a20484bce71?w=600&q=80"
+  },
+  {
+    id: "p5",
+    brand: "Lenovo",
+    model: "ThinkPad X1 Carbon",
+    variant: "16GB/512GB",
+    category: "Laptops",
+    specs: ["15hr Battery", "16GB RAM", "Intel i7", "14\" IPS"],
+    price: 95000,
+    originalPrice: 120000,
+    condition: "Refurbished",
+    warranty: "1 Year Lenovo",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&q=80"
+  },
+  {
+    id: "p6",
+    brand: "Samsung",
+    model: "Galaxy Tab S9",
+    variant: "128GB WiFi",
+    category: "Tablets",
+    specs: ["8400mAh", "8GB RAM", "S Pen Included", "11\" AMOLED"],
+    price: 72000,
+    originalPrice: null,
+    condition: "New",
+    warranty: "1 Year Samsung",
+    availability: "Coming Soon",
+    image: "https://images.unsplash.com/photo-1585790050230-5dd28404ccad?w=600&q=80"
+  },
+  {
+    id: "p7",
+    brand: "Apple",
+    model: "Apple Watch Series 9",
+    variant: "45mm GPS",
+    category: "Smartwatches",
+    specs: ["18hr Battery", "Blood Oxygen", "ECG", "watchOS 10"],
+    price: 48000,
+    originalPrice: 55000,
+    condition: "New",
+    warranty: "1 Year Apple",
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=600&q=80"
+  },
+  {
+    id: "p8",
+    brand: "PlayStation",
+    model: "PS5 Slim",
+    variant: "Disc Edition",
+    category: "Gaming",
+    specs: ["825GB SSD", "4K@120fps", "Haptic Feedback", "DualSense"],
+    price: 68000,
+    originalPrice: null,
+    condition: "New",
+    warranty: "1 Year Sony",
+    availability: "Sold Out",
+    image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600&q=80"
+  }
+];
+
+// ===== INIT =====
+function init() {
+  const stored = localStorage.getItem("techvault_products");
+  products = stored ? JSON.parse(stored) : demoProducts;
+  renderCategories();
+  renderProducts();
+}
+
+function saveToStorage() {
+  localStorage.setItem("techvault_products", JSON.stringify(products));
+}
+
+// ===== WHATSAPP URL =====
+function buildWhatsAppURL(product) {
+  const title = `${product.brand} ${product.model} - ${product.variant}`;
+  const msg = `Hi ${STORE_NAME}! I'm interested in the *${title}* (${product.condition}). Price: KSh ${formatPrice(product.price)}. Do you have this in stock? Also, what is the warranty period?`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+// ===== FORMAT =====
+function formatPrice(n) {
+  return Number(n).toLocaleString("en-KE");
+}
+
+function conditionClass(c) {
+  const map = {
+    "New": "condition-new",
+    "Refurbished": "condition-refurbished",
+    "Open Box": "condition-open-box",
+    "Sold Out": "condition-sold-out",
+    "Coming Soon": "condition-coming-soon"
+  };
+  return map[c] || "condition-new";
+}
+
+// ===== CATEGORIES =====
+function getCategories() {
+  const cats = [...new Set(products.map(p => p.category))];
+  return ["All", ...cats];
+}
+
+function renderCategories() {
+  const bar = document.getElementById("category-bar");
+  const cats = getCategories();
+  bar.innerHTML = cats.map(c => `
+    <button class="cat-btn ${c === currentCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>
+  `).join("");
+}
+
+function filterCategory(cat) {
+  currentCategory = cat;
+  updateMeta(cat);
+  renderCategories();
+  renderProducts();
+}
+
+function updateMeta(cat) {
+  const isAll = cat === "All";
+  const title = isAll
+    ? `${STORE_NAME} – Smartphones, Laptops & Gadgets`
+    : `${cat} – ${STORE_NAME} | Best ${cat} Prices`;
+  const desc = isAll
+    ? `Buy the latest smartphones, laptops, tablets & gadgets at ${STORE_NAME}. Genuine warranty, fast delivery, order via WhatsApp.`
+    : `Shop the best ${cat} deals at ${STORE_NAME}. Compare specs, prices, and conditions. Order instantly via WhatsApp.`;
+  document.getElementById("page-title").textContent = title;
+  document.getElementById("page-meta").setAttribute("content", desc);
+  document.title = title;
+}
+
+// ===== RENDER PRODUCTS =====
+function renderProducts() {
+  const grid = document.getElementById("product-grid");
+  const label = document.getElementById("section-label");
+  const counter = document.getElementById("count-badge");
+
+  let filtered = currentCategory === "All"
+    ? products
+    : products.filter(p => p.category === currentCategory);
+
+  label.textContent = currentCategory === "All" ? "All Products" : currentCategory;
+  counter.textContent = `${filtered.length} items`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="icon">📭</div>
+      <p>No products in this category yet.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((p, i) => renderCard(p, i)).join("");
+  injectSchemas(filtered);
+}
+
+function renderCard(p, i) {
+  const title = `${p.brand} ${p.model} - ${p.variant}`;
+  const isSoldOut = p.availability === "Sold Out" || p.availability === "Coming Soon";
+  const condTag = isSoldOut ? p.availability : p.condition;
+
+  const saveBadge = p.originalPrice && p.originalPrice > p.price
+    ? `<div class="save-badge">SAVE KSh ${formatPrice(p.originalPrice - p.price)}</div>` : "";
+
+  const specs = (p.specs || []).map(s => `<span class="spec-badge">${s}</span>`).join("");
+
+  const origPrice = p.originalPrice && p.originalPrice > p.price
+    ? `<span class="price-original">KSh ${formatPrice(p.originalPrice)}</span>` : "";
+
+  const waURL = buildWhatsAppURL(p);
+
+  const waBtn = isSoldOut
+    ? `<button class="btn-whatsapp disabled" disabled>
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.133.556 4.132 1.529 5.865L.057 23.5l5.793-1.519A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.94 0-3.742-.538-5.274-1.47l-.378-.224-3.44.902.918-3.354-.246-.392A9.818 9.818 0 012.182 12c0-5.42 4.398-9.818 9.818-9.818 5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        ${p.availability}
+       </button>`
+    : `<a href="${waURL}" target="_blank" rel="noopener" class="btn-whatsapp">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.133.556 4.132 1.529 5.865L.057 23.5l5.793-1.519A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.94 0-3.742-.538-5.274-1.47l-.378-.224-3.44.902.918-3.354-.246-.392A9.818 9.818 0 012.182 12c0-5.42 4.398-9.818 9.818-9.818 5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        Order via WhatsApp
+       </a>`;
+
+  const imgContent = p.image
+    ? `<img src="${p.image}" alt="${title} - ${p.condition} - ${STORE_NAME}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'img-placeholder\\'>📱</div>'" />`
+    : `<div class="img-placeholder">📱</div>`;
+
+  return `
+    <article class="product-card" style="animation-delay:${i * 0.06}s">
+      <div class="card-img-wrap">
+        ${imgContent}
+        <span class="condition-tag ${conditionClass(condTag)}">${condTag}</span>
+        ${saveBadge}
+      </div>
+      <div class="card-body">
+        <h2>${title}</h2>
+        <div class="specs-row">${specs}</div>
+        <div class="price-row">
+          <span class="price-current">KSh ${formatPrice(p.price)}</span>
+          ${origPrice}
+        </div>
+        ${waBtn}
+      </div>
+    </article>`;
+}
+
+// ===== JSON-LD SCHEMA =====
+function injectSchemas(prods) {
+  const container = document.getElementById("schema-container");
+  container.innerHTML = prods.map(p => {
+    const title = `${p.brand} ${p.model} - ${p.variant}`;
+    const avail = p.availability === "In Stock"
+      ? "https://schema.org/InStock"
+      : p.availability === "Sold Out"
+      ? "https://schema.org/OutOfStock"
+      : "https://schema.org/PreOrder";
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": title,
+      "brand": { "@type": "Brand", "name": p.brand },
+      "description": `${title} - ${p.condition}. Specs: ${(p.specs || []).join(", ")}. Warranty: ${p.warranty || "Ask store"}.`,
+      "image": p.image || "",
+      "offers": {
+        "@type": "Offer",
+        "price": p.price,
+        "priceCurrency": "KES",
+        "availability": avail,
+        "seller": { "@type": "LocalBusiness", "name": STORE_NAME },
+        "itemCondition": p.condition === "New"
+          ? "https://schema.org/NewCondition"
+          : "https://schema.org/RefurbishedCondition"
+      }
+    };
+
+    return `<script type="application/ld+json">${JSON.stringify(schema)}<\/script>`;
+  }).join("\n");
+}
+
+// ===== ADMIN =====
+function showAdmin() {
+  document.getElementById("store-view").style.display = "none";
+  document.getElementById("admin-panel").style.display = "block";
+  if (isLoggedIn) {
+    showInventory();
+  } else {
+    document.getElementById("login-section").style.display = "block";
+    document.getElementById("inventory-section").style.display = "none";
+  }
+}
+
+function showStore() {
+  document.getElementById("admin-panel").style.display = "none";
+  document.getElementById("store-view").style.display = "block";
+}
+
+function doLogin() {
+  const pw = document.getElementById("admin-password").value;
+  if (pw === ADMIN_PASSWORD) {
+    isLoggedIn = true;
+    showInventory();
+  } else {
+    alert("❌ Incorrect password. Try: techvault123");
+  }
+}
+
+function showInventory() {
+  document.getElementById("login-section").style.display = "none";
+  document.getElementById("inventory-section").style.display = "block";
+  renderAdminTable();
+}
+
+function renderAdminTable() {
+  const tbody = document.getElementById("admin-table-body");
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-light);padding:2rem">No products yet. Click "+ Add Product" to get started.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td><strong>${p.brand} ${p.model}</strong><br><span style="color:var(--slate-light);font-size:0.72rem">${p.variant}</span></td>
+      <td>${p.category}</td>
+      <td><span class="condition-tag ${conditionClass(p.condition)}" style="position:static;display:inline-block">${p.condition}</span></td>
+      <td style="font-family:'JetBrains Mono',monospace">KSh ${formatPrice(p.price)}</td>
+      <td>
+        <span style="font-size:0.72rem;font-weight:700;color:${p.availability==='In Stock'?'#4ade80':p.availability==='Sold Out'?'#f87171':'#c084fc'}">
+          ${p.availability}
+        </span>
+      </td>
+      <td>
+        <button class="edit-btn" onclick="openEditModal('${p.id}')">Edit</button>
+        <button class="del-btn" onclick="deleteProduct('${p.id}')">Del</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+// ===== MODAL =====
+function openAddModal() {
+  editingId = null;
+  document.getElementById("modal-title-text").textContent = "Add Product";
+  clearForm();
+  document.getElementById("product-modal").classList.add("open");
+}
+
+function openEditModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById("modal-title-text").textContent = "Edit Product";
+  document.getElementById("f-brand").value = p.brand || "";
+  document.getElementById("f-model").value = p.model || "";
+  document.getElementById("f-variant").value = p.variant || "";
+  document.getElementById("f-category").value = p.category || "Smartphones";
+  document.getElementById("f-specs").value = (p.specs || []).join(", ");
+  document.getElementById("f-price").value = p.price || "";
+  document.getElementById("f-original-price").value = p.originalPrice || "";
+  document.getElementById("f-condition").value = p.condition || "New";
+  document.getElementById("f-warranty").value = p.warranty || "";
+  document.getElementById("f-image").value = p.image || "";
+  const avEl = document.querySelector(`input[name="availability"][value="${p.availability}"]`);
+  if (avEl) avEl.checked = true;
+  document.getElementById("product-modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("product-modal").classList.remove("open");
+  editingId = null;
+}
+
+function clearForm() {
+  ["f-brand","f-model","f-variant","f-specs","f-price","f-original-price","f-warranty","f-image"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("f-category").value = "Smartphones";
+  document.getElementById("f-condition").value = "New";
+  document.getElementById("av-instock").checked = true;
+}
+
+function saveProduct() {
+  const brand = document.getElementById("f-brand").value.trim();
+  const model = document.getElementById("f-model").value.trim();
+  const variant = document.getElementById("f-variant").value.trim();
+  const price = parseFloat(document.getElementById("f-price").value);
+
+  if (!brand || !model || !variant || isNaN(price)) {
+    alert("Please fill in Brand, Model, Variant, and Price.");
+    return;
+  }
+
+  const specsRaw = document.getElementById("f-specs").value;
+  const specs = specsRaw.split(",").map(s => s.trim()).filter(Boolean);
+  const origPrice = parseFloat(document.getElementById("f-original-price").value) || null;
+  const avEl = document.querySelector('input[name="availability"]:checked');
+
+  const data = {
+    brand,
+    model,
+    variant,
+    category: document.getElementById("f-category").value,
+    specs,
+    price,
+    originalPrice: origPrice,
+    condition: document.getElementById("f-condition").value,
+    warranty: document.getElementById("f-warranty").value.trim(),
+    image: document.getElementById("f-image").value.trim(),
+    availability: avEl ? avEl.value : "In Stock"
+  };
+
+  if (editingId) {
+    const idx = products.findIndex(p => p.id === editingId);
+    products[idx] = { ...products[idx], ...data };
+  } else {
+    data.id = "p" + Date.now();
+    products.unshift(data);
+  }
+
+  saveToStorage();
+  closeModal();
+  renderAdminTable();
+  renderCategories();
+  renderProducts();
+  showToast("✓ Product saved!");
+}
+
+function deleteProduct(id) {
+  if (!confirm("Delete this product?")) return;
+  products = products.filter(p => p.id !== id);
+  saveToStorage();
+  renderAdminTable();
+  renderCategories();
+  renderProducts();
+  showToast("🗑 Product deleted");
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+// ===== CLOSE MODAL ON BACKDROP =====
+document.getElementById("product-modal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ===== STORE SCHEMA =====
+(function injectStoreSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "name": STORE_NAME,
+    "description": "Local electronics store selling smartphones, laptops, tablets and gadgets with WhatsApp ordering.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": `+${WHATSAPP_NUMBER}`,
+      "contactType": "sales",
+      "availableLanguage": "English"
+    }
+  };
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(schema);
+  document.head.appendChild(s);
+})();
+
+// ===== BOOT =====
+init();
+</script>
+</body>
+</html>
